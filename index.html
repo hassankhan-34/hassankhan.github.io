@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassan Khan · IT & Cybersecurity Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Share Tech Mono & Rajdhani -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- ROOT VARIABLES (Cyber/Security Theme) ---------- */
+        :root {
+            --bg-deep: #030a0f;
+            --bg-card: #060f17;
+            --bg-card-hover: #0a1622;
+            --border-subtle: rgba(0, 255, 136, 0.15);
+            --primary-cyan: #00ff88;
+            --primary-blue: #00cfff;
+            --text-light: #c8dde8;
+            --text-muted: #5a7a8a;
+            --white: #ffffff;
+            --shadow-glow: 0 0 20px rgba(0, 255, 136, 0.3);
+            --font-mono: 'Share Tech Mono', monospace;
+            --font-en: 'Rajdhani', sans-serif;
+        }
+
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--bg-deep);
+            color: var(--text-light);
+            font-family: var(--font-en);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ---------- GRID BACKGROUND ---------- */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---------- SCAN LINE ---------- */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+            animation: scan 8s linear infinite;
+            opacity: 0.4;
+            z-index: 999;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0% { top: -2px; }
+            100% { top: 100vh; }
+        }
+
+        /* ---------- UTILITY ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 8px auto 0;
+            font-size: 1.05rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.25s ease;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            font-family: var(--font-mono);
+            clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+        }
+        .btn-primary {
+            background: var(--primary-cyan);
+            color: var(--bg-deep);
+            box-shadow: 0 4px 14px rgba(0, 255, 136, 0.25);
+        }
+        .btn-primary:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-cyan);
+            border: 1px solid var(--primary-cyan);
+        }
+        .btn-outline:hover {
+            background: var(--primary-cyan);
+            color: var(--bg-deep);
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: rgba(0, 255, 136, 0.06);
+            color: var(--primary-cyan);
+            border: 1px solid var(--border-subtle);
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 255, 136, 0.14);
+            border-color: var(--primary-cyan);
+            transform: translateY(-3px);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.12);
+            color: var(--primary-cyan);
+            padding: 4px 14px;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 255, 136, 0.15);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(3, 10, 15, 0.95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 0;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--primary-cyan);
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-cyan);
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-cyan);
+            border-radius: 2px;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.08), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(0, 207, 255, 0.06), transparent 40%);
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: clamp(3rem, 7vw, 5rem);
+            line-height: 1.05;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+        .hero-content h1 span {
+            color: var(--primary-cyan);
+        }
+        .hero-content .subhead {
+            font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 12px;
+            font-family: var(--font-mono);
+        }
+        .hero-content .hero-desc {
+            color: var(--text-muted);
+            max-width: 560px;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+        .hero-contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+            margin-bottom: 28px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .hero-contact-info i {
+            color: var(--primary-cyan);
+            width: 20px;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .hero-avatar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .avatar-circle {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #060f17, #0a1622);
+            border: 2px solid var(--primary-cyan);
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+        .avatar-circle:hover {
+            box-shadow: 0 0 80px rgba(0, 255, 136, 0.2);
+            transform: scale(1.02);
+        }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .avatar-placeholder {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary-cyan);
+            background: #0a1622;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+        }
+
+        /* ---------- CARDS ---------- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 32px 24px;
+            transition: 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-cyan);
+            background: var(--bg-card-hover);
+            box-shadow: var(--shadow-glow);
+        }
+        .card h3 {
+            color: var(--primary-cyan);
+            margin-bottom: 14px;
+            font-size: 1.3rem;
+            font-family: var(--font-mono);
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .card ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+        .card ul li {
+            color: var(--text-muted);
+            padding: 4px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.05);
+        }
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 18px;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 32px;
+        }
+        .profile-card h3 {
+            color: var(--primary-cyan);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-family: var(--font-mono);
+        }
+        .profile-card p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* ---------- SKILLS ---------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 28px 24px;
+            transition: 0.25s;
+        }
+        .skill-card:hover {
+            border-color: var(--primary-cyan);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .skill-card h3 {
+            color: var(--primary-cyan);
+            margin-bottom: 12px;
+            font-family: var(--font-mono);
+        }
+        .skill-list {
+            list-style: none;
+        }
+        .skill-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.06);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ---------- PROJECTS ---------- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 28px 24px;
+            transition: 0.25s;
+        }
+        .project-card:hover {
+            border-color: var(--primary-cyan);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .project-card h3 {
+            color: var(--primary-cyan);
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+        }
+        .project-card .project-sub {
+            color: var(--primary-blue);
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            margin-bottom: 10px;
+        }
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+        .project-card .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .project-card .tech-tags span {
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid var(--border-subtle);
+            padding: 2px 10px;
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--primary-cyan);
+        }
+
+        /* ---------- CERTIFICATIONS ---------- */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .cert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 28px 24px;
+            transition: 0.25s;
+        }
+        .cert-card:hover {
+            border-color: var(--primary-cyan);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .cert-card h3 {
+            color: var(--primary-cyan);
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+        }
+        .cert-card .cert-issuer {
+            color: var(--primary-blue);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+        .cert-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 28px 18px;
+            text-align: center;
+            transition: 0.25s;
+        }
+        .contact-card:hover {
+            border-color: var(--primary-cyan);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .contact-icon {
+            font-size: 2.2rem;
+            color: var(--primary-cyan);
+            margin-bottom: 12px;
+        }
+        .contact-card h3 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            font-family: var(--font-mono);
+        }
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+        .contact-card a {
+            color: var(--primary-cyan);
+            font-weight: 500;
+        }
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- CTA ---------- */
+        .cta-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+            padding: 64px 20px;
+        }
+        .cta-section h2 {
+            font-size: 2.4rem;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+        .cta-section p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.05rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: #030712;
+            padding: 36px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+        footer p {
+            color: #4a6a7a;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+        }
+
+        /* ---------- EDUCATION & CAREER ---------- */
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 32px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .edu-card h3 {
+            color: var(--primary-cyan);
+            font-family: var(--font-mono);
+            margin-bottom: 8px;
+        }
+        .edu-card .sub {
+            color: var(--primary-blue);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        .edu-card p {
+            color: var(--text-muted);
+        }
+        .career-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+        .career-flow .arrow {
+            color: var(--primary-cyan);
+        }
+        .career-flow .highlight {
+            color: var(--primary-cyan);
+            font-weight: 600;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-contact-info {
+                justify-content: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .avatar-circle {
+                width: 220px;
+                height: 220px;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .cards-grid,
+            .skills-grid,
+            .projects-grid,
+            .cert-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .cards-grid,
+            .skills-grid,
+            .projects-grid,
+            .cert-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .avatar-circle {
+                width: 160px;
+                height: 160px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<header class="navbar">
+    <div class="container">
+        <div class="logo">Hassan<span>Khan</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p style="color: var(--primary-cyan); font-weight: 500; letter-spacing: 1px; font-family: var(--font-mono);">Hi, I'm</p>
+            <h1>Hassan <span>Khan</span></h1>
+            <p class="subhead">BS Information Technology Student | Network & System Administration | NOC | Linux | Windows Server | Cybersecurity</p>
+            <div class="hero-contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</span>
+                <span><i class="fas fa-envelope"></i> hassan.khan.121604@gmail.com</span>
+                <span><i class="fas fa-phone"></i> 03124652917</span>
+            </div>
+            <p class="hero-desc">Motivated IT student with hands-on experience in network administration, NOC monitoring, Linux and Windows server administration, and cybersecurity fundamentals. Building practical infrastructure labs and documenting real-world technical skills.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <div class="avatar-circle">
+                <!-- Replace src with your actual profile image -->
+                <img src="https://ui-avatars.com/api/?name=Hassan+Khan&size=280&background=060f17&color=00ff88&bold=true&font-size=0.5" alt="Hassan Khan">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about" class="section-padding bg-card-light">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>🚀 About Me</h2>
+            <p>BS Information Technology student with a passion for networking, systems, and security.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <p>I am a motivated and detail-oriented BS Information Technology student with hands-on experience in network administration, NOC monitoring, Linux and Windows server administration, network troubleshooting, and cybersecurity fundamentals.</p>
+                <p>I have built and configured practical virtual lab environments using EVE-NG, VMware Workstation, and Cisco Packet Tracer, where I worked with networking concepts such as DHCP, DNS, NAT, routing, switching, VLANs, network monitoring, and troubleshooting.</p>
+                <p>My primary area of interest is <strong>Networking and System Administration</strong>. I am building a strong foundation in infrastructure, network operations, Linux administration, Windows Server, and enterprise networking, with a long-term goal of transitioning into Cybersecurity and Security Operations (SOC).</p>
+                <p>I enjoy learning by building practical projects and documenting my work so that each project demonstrates a real-world technical skill.</p>
+            </div>
+            <div class="profile-card fade-in">
+                <h3>⭐ Featured Focus</h3>
+                <p><strong>Networking & System Administration</strong></p>
+                <p>My main portfolio focus is Network and System Administration. I have created practical projects covering network infrastructure, Linux servers, Windows Server, Active Directory, enterprise file sharing, NOC monitoring, incident response, and network administration.</p>
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                    <p><strong>🎓 Education</strong><br>BS Information Technology (BSIT)<br>Minhaj University Lahore<br>2023 – 2027 | In Progress<br><span style="color: var(--primary-cyan);">CGPA: 3.57 / 4.00</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+============================================================ -->
+<section id="skills" class="section-padding bg-dark">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>🛠️ Technical Skills</h2>
+            <p>Core technologies and tools I work with.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <h3>🌐 Networking</h3>
+                <ul class="skill-list">
+                    <li>TCP/IP · OSI Model</li>
+                    <li>IPv4 Addressing · Subnetting</li>
+                    <li>DHCP · DNS · NAT</li>
+                    <li>Routing · Switching · VLANs</li>
+                    <li>RIP · OSPF · EIGRP · BGP</li>
+                    <li>Network Troubleshooting</li>
+                    <li>Connectivity Testing</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🖥️ System Administration</h3>
+                <ul class="skill-list">
+                    <li>Linux Server (CentOS, Ubuntu)</li>
+                    <li>Windows Server · Active Directory</li>
+                    <li>User & Group Management</li>
+                    <li>File & Directory Permissions</li>
+                    <li>Samba · FTP / vsftpd</li>
+                    <li>Apache · Nginx</li>
+                    <li>Firewall Configuration</li>
+                    <li>SELinux Fundamentals</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>📊 NOC & Monitoring</h3>
+                <ul class="skill-list">
+                    <li>Zabbix · Network Monitoring</li>
+                    <li>ICMP Monitoring · Alert Detection</li>
+                    <li>Incident Triage · Root Cause Analysis</li>
+                    <li>Incident Response</li>
+                    <li>Network Outage Troubleshooting</li>
+                    <li>Incident Documentation</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🔧 Tools & Platforms</h3>
+                <ul class="skill-list">
+                    <li>EVE-NG · VMware Workstation</li>
+                    <li>Cisco Packet Tracer</li>
+                    <li>Wireshark · Kali Linux</li>
+                    <li>PuTTY · SecureCRT</li>
+                    <li>FileZilla · RealVNC</li>
+                    <li>Git · GitHub</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>💻 Programming & Development</h3>
+                <ul class="skill-list">
+                    <li>C++ · Python</li>
+                    <li>SQL / MySQL</li>
+                    <li>HTML · CSS · JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🐧 Linux CLI</h3>
+                <ul class="skill-list">
+                    <li>ping · traceroute · ip</li>
+                    <li>ss · netstat · journalctl</li>
+                    <li>systemctl · grep · awk · sed</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CERTIFICATIONS
+============================================================ -->
+<section id="certifications" class="section-padding bg-card-light">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>📜 Certifications</h2>
+            <p>Professional certifications and training.</p>
+        </div>
+        <div class="cert-grid">
+            <div class="cert-card fade-in">
+                <h3>Certified Ethical Hacker (CEH v13)</h3>
+                <p class="cert-issuer">Corvit Systems</p>
+                <p>Cybersecurity and ethical hacking training covering penetration testing, vulnerability assessment, and security fundamentals.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <h3>Networking Basics</h3>
+                <p class="cert-issuer">Cisco Networking Academy</p>
+                <p>Foundational networking concepts including TCP/IP, routing, switching, and network configuration.</p>
+            </div>
+            <div class="cert-card fade-in">
+                <h3>Linux Unhatched</h3>
+                <p class="cert-issuer">Cisco Networking Academy</p>
+                <p>Foundational Linux training covering command-line basics, system operations, and essential Linux skills.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS
+============================================================ -->
+<section id="projects" class="section-padding bg-dark">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>🌐 Networking & NOC Projects</h2>
+            <p>Practical infrastructure, NOC, and system administration labs.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <h3>🏠 Home Network to ISP Simulation</h3>
+                <p class="project-sub">EVE-NG · Cisco IOS · DHCP · NAT · Routing</p>
+                <p>Designed a simulated ISP and home network topology. Configured routers, switches, DHCP, NAT, and verified end-to-end connectivity.</p>
+                <div class="tech-tags"><span>EVE-NG</span><span>Cisco IOS</span><span>DHCP</span><span>NAT</span><span>Routing</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🐧 Linux NOC Command Reference</h3>
+                <p class="project-sub">Linux · CentOS · Bash · CLI</p>
+                <p>Practical Linux networking and troubleshooting project focused on commands used by NOC Engineers: ping, traceroute, ip, ss, netstat, journalctl, and more.</p>
+                <div class="tech-tags"><span>Linux</span><span>CentOS</span><span>Bash</span><span>CLI</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🚨 NOC Incident Report</h3>
+                <p class="project-sub">Cisco IOS · EVE-NG · Troubleshooting</p>
+                <p>Simulated NOC incident scenarios including single-host failure, core gateway outage, and WAN link outage. Practiced detection, triage, diagnostics, and documentation.</p>
+                <div class="tech-tags"><span>EVE-NG</span><span>Cisco IOS</span><span>Incident Response</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🖥️ CentOS DHCP & DNS Server</h3>
+                <p class="project-sub">CentOS 7 · DHCP · DNS · BIND</p>
+                <p>Configured a CentOS Linux server to provide DHCP and DNS services. Created DHCP scopes, configured DNS records, and tested client-server communication.</p>
+                <div class="tech-tags"><span>CentOS</span><span>DHCP</span><span>DNS</span><span>BIND</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🌐 Linux Server Administration & Web Services</h3>
+                <p class="project-sub">CentOS · Apache · Nginx · firewalld</p>
+                <p>Linux server administration covering user/group management, permissions, Apache, Nginx, firewall configuration, and SELinux fundamentals.</p>
+                <div class="tech-tags"><span>Linux</span><span>Apache</span><span>Nginx</span><span>firewalld</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🪟 Windows Server & Active Directory</h3>
+                <p class="project-sub">Windows Server · AD DS · DNS · Group Policy</p>
+                <p>Built a practical Windows Server infrastructure with Active Directory Domain Services, Organizational Units, users, groups, and Group Policy management.</p>
+                <div class="tech-tags"><span>Windows Server</span><span>Active Directory</span><span>DNS</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>📁 Enterprise File Sharing & FTP Server</h3>
+                <p class="project-sub">CentOS · Samba · vsftpd · firewalld</p>
+                <p>Configured Samba file sharing and vsftpd FTP server with user authentication, permissions, firewall rules, and SELinux policies.</p>
+                <div class="tech-tags"><span>Samba</span><span>vsftpd</span><span>FTP</span><span>SELinux</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>📊 NOC Monitoring & Incident Response</h3>
+                <p class="project-sub">Zabbix · EVE-NG · Cisco IOS</p>
+                <p>Designed a simulated NOC environment using EVE-NG and Zabbix. Monitored network devices, configured ICMP availability, and practiced incident response workflows.</p>
+                <div class="tech-tags"><span>Zabbix</span><span>EVE-NG</span><span>Monitoring</span><span>Incident Response</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🔗 Mega Distribution Network</h3>
+                <p class="project-sub">EVE-NG · Routing · Switching · TCP/IP</p>
+                <p>Large-scale simulated enterprise network infrastructure project covering IP addressing, subnetting, routing, switching, segmentation, and troubleshooting.</p>
+                <div class="tech-tags"><span>EVE-NG</span><span>Routing</span><span>Switching</span><span>TCP/IP</span></div>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🔀 Switching & Network Administration</h3>
+                <p class="project-sub">VLANs · Trunking · Inter-VLAN Routing</p>
+                <p>Practical switching project covering VLAN configuration, trunking, inter-VLAN communication, routing, and network troubleshooting.</p>
+                <div class="tech-tags"><span>VLANs</span><span>Switching</span><span>Routing</span><span>Packet Tracer</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px;">
+            <div class="section-title fade-in">
+                <h2>💻 Other Development Projects</h2>
+                <p>Programming, databases, and web development work.</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <h3>🔵 C++ Learning Management System</h3>
+                    <p class="project-sub">C++</p>
+                    <p>A C++ based LMS project demonstrating programming fundamentals and application logic.</p>
+                    <div class="tech-tags"><span>C++</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🔵 C++ Signup Page</h3>
+                    <p class="project-sub">C++</p>
+                    <p>Implemented a basic user signup and registration workflow.</p>
+                    <div class="tech-tags"><span>C++</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🗄️ Hospital Prescription Management</h3>
+                    <p class="project-sub">MySQL · SQL</p>
+                    <p>Database project designed around hospital prescription management with tables, relationships, and SQL queries.</p>
+                    <div class="tech-tags"><span>MySQL</span><span>SQL</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🐍 Python LMS</h3>
+                    <p class="project-sub">Python</p>
+                    <p>Python-based Learning Management System demonstrating application logic and programming concepts.</p>
+                    <div class="tech-tags"><span>Python</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🐍 Python Matric Calculator</h3>
+                    <p class="project-sub">Python</p>
+                    <p>Python calculator for performing matric-related calculations.</p>
+                    <div class="tech-tags"><span>Python</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🐍 Python Statistics Calculator</h3>
+                    <p class="project-sub">Python</p>
+                    <p>Python application for performing common statistical calculations.</p>
+                    <div class="tech-tags"><span>Python</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🌐 Personal Portfolio Website</h3>
+                    <p class="project-sub">HTML · CSS · JavaScript</p>
+                    <p>Responsive personal portfolio website showcasing technical skills, projects, and professional profile.</p>
+                    <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>✅ To-Do Application</h3>
+                    <p class="project-sub">HTML · CSS · JavaScript</p>
+                    <p>Web-based task management and daily activity tracking application.</p>
+                    <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION & CAREER
+============================================================ -->
+<section id="education" class="section-padding bg-card-light">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Career Goals & Learning Journey</h2>
+            <p>Building expertise in networking, systems, and security.</p>
+        </div>
+        <div class="edu-card fade-in">
+            <h3>My Learning Journey</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px;">
+                <div>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">Programming</p>
+                    <ul class="skill-list"><li>C++</li><li>Python</li><li>SQL</li></ul>
+                </div>
+                <div>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">Web Development</p>
+                    <ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                </div>
+                <div>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">Networking</p>
+                    <ul class="skill-list"><li>TCP/IP</li><li>Routing</li><li>Switching</li><li>VLANs</li><li>Troubleshooting</li></ul>
+                </div>
+                <div>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">System Administration</p>
+                    <ul class="skill-list"><li>Linux</li><li>Windows Server</li><li>Active Directory</li><li>DHCP · DNS</li><li>Samba · FTP</li></ul>
+                </div>
+                <div>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">NOC Operations</p>
+                    <ul class="skill-list"><li>Monitoring</li><li>Incident Detection</li><li>Troubleshooting</li><li>Root Cause Analysis</li><li>Incident Response</li></ul>
+                </div>
+                <div>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">Future Focus</p>
+                    <ul class="skill-list"><li style="color: var(--primary-blue);">Cybersecurity / SOC</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <div class="edu-card fade-in">
+                <h3>Career Goals</h3>
+                <p>My current career focus is to develop strong practical expertise in:</p>
+                <div class="career-flow">
+                    <span>Networking</span>
+                    <span class="arrow">→</span>
+                    <span>Network Administration</span>
+                    <span class="arrow">→</span>
+                    <span>System Administration</span>
+                    <span class="arrow">→</span>
+                    <span>NOC Operations</span>
+                    <span class="arrow">→</span>
+                    <span>Network Security</span>
+                    <span class="arrow">→</span>
+                    <span class="highlight">Cybersecurity / SOC</span>
+                </div>
+                <p style="margin-top: 16px;"><strong>Current Interests:</strong> Network Administrator Intern · Network Support Engineer · NOC Technician · NOC Analyst · IT Support Engineer · System Administrator Intern · Junior Network Administrator</p>
+                <p style="margin-top: 8px; color: var(--primary-blue);">My long-term goal is to combine my networking and infrastructure knowledge with cybersecurity skills and progress toward a career in Security Operations and Cybersecurity.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact" class="section-padding bg-dark">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>📫 Connect With Me</h2>
+            <p>Open to internships, networking opportunities, and professional connections.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email</h3>
+                <p><a href="mailto:hassan.khan.121604@gmail.com">hassan.khan.121604@gmail.com</a></p>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3>Phone</h3>
+                <p><a href="tel:+923124652917">03124652917</a></p>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Location</h3>
+                <p>Lahore, Pakistan</p>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fab fa-github"></i></div>
+                <h3>GitHub</h3>
+                <p><a href="https://github.com/hassankhan-34" target="_blank">Check out GitHub</a></p>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+                <h3>LinkedIn</h3>
+                <p><a href="https://www.linkedin.com/in/hassan-khan-a5800228a/" target="_blank">Check out LinkedIn</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CTA
+============================================================ -->
+<section class="cta-section">
+    <div class="container">
+        <h2>⭐ Thanks for Visiting</h2>
+        <p>I'm always open to new opportunities, collaborations, and connections. Let's build something great together.</p>
+        <a href="mailto:hassan.khan.121604@gmail.com" class="btn btn-primary">Send Me an Email</a>
+    </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+    <p>© 2026 Hassan Khan. All Rights Reserved.</p>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+    // Active nav link update on click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 60);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
