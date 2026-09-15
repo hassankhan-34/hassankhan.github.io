@@ -318,6 +318,33 @@
             font-family: var(--font-mono);
         }
 
+        /* ---------- BADGE PILL (internship / status) ---------- */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--primary-cyan);
+            margin-bottom: 18px;
+        }
+        .status-pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-cyan);
+            box-shadow: 0 0 8px var(--primary-cyan);
+            animation: pulse-dot 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
         /* ---------- CARDS ---------- */
         .cards-grid {
             display: grid;
@@ -394,6 +421,73 @@
             margin-bottom: 16px;
         }
 
+        /* ---------- EXPERIENCE (internship) ---------- */
+        .experience-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 32px;
+            max-width: 820px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-cyan);
+            box-shadow: 0 0 12px var(--primary-cyan);
+        }
+        .experience-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .experience-head h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+        }
+        .experience-head .role-company {
+            color: var(--primary-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        .experience-head .duration {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .experience-card p {
+            color: var(--text-muted);
+        }
+        .experience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+        .experience-tags span {
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 12px;
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--primary-cyan);
+        }
+
         /* ---------- SKILLS ---------- */
         .skills-grid {
             display: grid;
@@ -429,6 +523,46 @@
         }
         .skill-list li:last-child {
             border-bottom: none;
+        }
+
+        /* ---------- SIEM / TOOL OVERVIEW ---------- */
+        .siem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .siem-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 26px 24px;
+            transition: 0.25s;
+        }
+        .siem-card:hover {
+            border-color: var(--primary-cyan);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .siem-card .siem-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .siem-card .siem-head i {
+            font-size: 1.4rem;
+            color: var(--primary-cyan);
+        }
+        .siem-card h3 {
+            color: var(--white);
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+        }
+        .siem-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
         }
 
         /* ---------- PROJECTS ---------- */
@@ -661,6 +795,9 @@
                 width: 220px;
                 height: 220px;
             }
+            .experience-head {
+                flex-direction: column;
+            }
         }
         @media (max-width: 768px) {
             .navbar .container {
@@ -734,6 +871,7 @@
         <ul class="nav-links">
             <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#certifications">Certifications</a></li>
             <li><a href="#projects">Projects</a></li>
@@ -749,15 +887,16 @@
 <section id="home" class="hero">
     <div class="container hero-grid">
         <div class="hero-content">
+            <span class="status-pill"><span class="dot"></span> Cyber Security Intern @ Magnatec System</span>
             <p style="color: var(--primary-cyan); font-weight: 500; letter-spacing: 1px; font-family: var(--font-mono);">Hi, I'm</p>
             <h1>Hassan <span>Khan</span></h1>
-            <p class="subhead">BS Information Technology Student | Network & System Administration | NOC | Linux | Windows Server | Cybersecurity</p>
+            <p class="subhead">Final-Year IT Student | Cybersecurity Intern | Network & System Administration | NOC | Linux | Windows Server</p>
             <div class="hero-contact-info">
                 <span><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</span>
                 <span><i class="fas fa-envelope"></i> hassan.khan.121604@gmail.com</span>
                 <span><i class="fas fa-phone"></i> 03124652917</span>
             </div>
-            <p class="hero-desc">Motivated IT student with hands-on experience in network administration, NOC monitoring, Linux and Windows server administration, and cybersecurity fundamentals. Building practical infrastructure labs and documenting real-world technical skills.</p>
+            <p class="hero-desc">Final-year IT student currently interning in Cyber Security at Magnatec System, with hands-on experience in network administration, NOC monitoring, Linux and Windows server administration, penetration testing tools, and SIEM-based log monitoring. Building practical infrastructure labs and documenting real-world technical skills.</p>
             <div class="hero-buttons">
                 <a href="#projects" class="btn btn-primary">View My Projects</a>
                 <a href="#contact" class="btn btn-outline">Let's Connect</a>
@@ -779,22 +918,57 @@
     <div class="container">
         <div class="section-title fade-in">
             <h2>🚀 About Me</h2>
-            <p>BS Information Technology student with a passion for networking, systems, and security.</p>
+            <p>Final-year BS Information Technology student with a passion for networking, systems, and security.</p>
         </div>
         <div class="about-grid">
             <div class="about-text fade-in">
-                <p>I am a motivated and detail-oriented BS Information Technology student with hands-on experience in network administration, NOC monitoring, Linux and Windows server administration, network troubleshooting, and cybersecurity fundamentals.</p>
-                <p>I have built and configured practical virtual lab environments using EVE-NG, VMware Workstation, and Cisco Packet Tracer, where I worked with networking concepts such as DHCP, DNS, NAT, routing, switching, VLANs, network monitoring, and troubleshooting.</p>
-                <p>My primary area of interest is <strong>Networking and System Administration</strong>. I am building a strong foundation in infrastructure, network operations, Linux administration, Windows Server, and enterprise networking, with a long-term goal of transitioning into Cybersecurity and Security Operations (SOC).</p>
+                <p>I am a motivated and detail-oriented final-year BS Information Technology student with hands-on experience in network administration, NOC monitoring, Linux and Windows server administration, network troubleshooting, and cybersecurity fundamentals.</p>
+                <p>I am currently applying and expanding these skills as a <strong>Cyber Security Intern at Magnatec System</strong>, working with vulnerability assessment, security tools, and log/SIEM monitoring in a real operational environment.</p>
+                <p>I have built and configured practical virtual lab environments using EVE-NG, VMware Workstation, and Cisco Packet Tracer, where I worked with networking concepts such as DHCP, DNS, NAT, routing, switching, VLANs, network monitoring, and troubleshooting. I have also practiced penetration testing fundamentals using tools like Burp Suite, Nmap, Hydra, and Dirb, and log analysis using Splunk and Wazuh.</p>
+                <p>My primary area of interest is <strong>Networking, System Administration, and Cybersecurity</strong>. I am building a strong foundation in infrastructure, network operations, Linux administration, Windows Server, and enterprise networking, with a focused push toward Cybersecurity and Security Operations (SOC).</p>
                 <p>I enjoy learning by building practical projects and documenting my work so that each project demonstrates a real-world technical skill.</p>
             </div>
             <div class="profile-card fade-in">
                 <h3>⭐ Featured Focus</h3>
-                <p><strong>Networking & System Administration</strong></p>
-                <p>My main portfolio focus is Network and System Administration. I have created practical projects covering network infrastructure, Linux servers, Windows Server, Active Directory, enterprise file sharing, NOC monitoring, incident response, and network administration.</p>
+                <p><strong>Networking, System Administration & Cybersecurity</strong></p>
+                <p>My main portfolio focus spans Network and System Administration alongside hands-on Cybersecurity work — vulnerability assessment, security tooling, and SIEM-based monitoring — built through labs and reinforced through my current internship.</p>
                 <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
-                    <p><strong>🎓 Education</strong><br>BS Information Technology (BSIT)<br>Minhaj University Lahore<br>2023 – 2027 | In Progress<br><span style="color: var(--primary-cyan);">CGPA: 3.57 / 4.00</span></p>
+                    <p><strong>🎓 Education</strong><br>BS Information Technology (BSIT)<br>Minhaj University Lahore<br>2023 – 2027 | Final Year<br><span style="color: var(--primary-cyan);">CGPA: 3.63 / 4.00</span></p>
                 </div>
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                    <p><strong>💼 Current Role</strong><br>Cyber Security Intern<br>Magnatec System<br><span style="color: var(--primary-cyan);">Since 12 Aug 2026</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE
+============================================================ -->
+<section id="experience" class="section-padding bg-dark">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>💼 Experience</h2>
+            <p>Applying my skills in a real-world cybersecurity operations environment.</p>
+        </div>
+        <div class="experience-card fade-in">
+            <div class="experience-head">
+                <div>
+                    <h3>Cyber Security Intern</h3>
+                    <p class="role-company">Magnatec System</p>
+                </div>
+                <span class="duration">Aug 12, 2026 – Present</span>
+            </div>
+            <p>Gaining hands-on industry experience in cyber security operations, including vulnerability assessment, security tool usage, and monitoring/log analysis workflows — applying and expanding on skills developed through self-directed lab training in ethical hacking, network security, and system administration.</p>
+            <div class="experience-tags">
+                <span>Vulnerability Assessment</span>
+                <span>Burp Suite</span>
+                <span>Nmap</span>
+                <span>Hydra</span>
+                <span>Dirb</span>
+                <span>Splunk</span>
+                <span>Wazuh</span>
             </div>
         </div>
     </div>
@@ -803,7 +977,7 @@
 <!-- ============================================================
      SKILLS
 ============================================================ -->
-<section id="skills" class="section-padding bg-dark">
+<section id="skills" class="section-padding bg-card-light">
     <div class="container">
         <div class="section-title fade-in">
             <h2>🛠️ Technical Skills</h2>
@@ -833,6 +1007,28 @@
                     <li>Apache · Nginx</li>
                     <li>Firewall Configuration</li>
                     <li>SELinux Fundamentals</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🛡️ Security & Pentesting Tools</h3>
+                <ul class="skill-list">
+                    <li>Burp Suite</li>
+                    <li>Nmap</li>
+                    <li>Hydra</li>
+                    <li>Dirb</li>
+                    <li>Nikto · Metasploit</li>
+                    <li>John the Ripper</li>
+                    <li>Vulnerability Assessment</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>📈 SIEM & Log Monitoring</h3>
+                <ul class="skill-list">
+                    <li>Splunk</li>
+                    <li>Wazuh</li>
+                    <li>Log Analysis</li>
+                    <li>Alerting & Dashboards</li>
+                    <li>File Integrity Monitoring</li>
                 </ul>
             </div>
             <div class="skill-card fade-in">
@@ -874,13 +1070,31 @@
                 </ul>
             </div>
         </div>
+
+        <!-- SIEM Tool Overview -->
+        <div class="siem-grid">
+            <div class="siem-card fade-in">
+                <div class="siem-head">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Splunk</h3>
+                </div>
+                <p>SIEM platform used for ingesting, indexing, and searching log data. I've built basic searches and dashboards to monitor system events and identify anomalies for security analysis.</p>
+            </div>
+            <div class="siem-card fade-in">
+                <div class="siem-head">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Wazuh</h3>
+                </div>
+                <p>Open-source SIEM/XDR platform used for host-based intrusion detection, log analysis, file integrity monitoring, and generating security alerts across monitored endpoints.</p>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- ============================================================
      CERTIFICATIONS
 ============================================================ -->
-<section id="certifications" class="section-padding bg-card-light">
+<section id="certifications" class="section-padding bg-dark">
     <div class="container">
         <div class="section-title fade-in">
             <h2>📜 Certifications</h2>
@@ -909,72 +1123,93 @@
 <!-- ============================================================
      PROJECTS
 ============================================================ -->
-<section id="projects" class="section-padding bg-dark">
+<section id="projects" class="section-padding bg-card-light">
     <div class="container">
         <div class="section-title fade-in">
-            <h2>🌐 Networking & NOC Projects</h2>
-            <p>Practical infrastructure, NOC, and system administration labs.</p>
+            <h2>🛡️ Security & Pentesting Projects</h2>
+            <p>Hands-on vulnerability assessment and monitoring labs.</p>
         </div>
         <div class="projects-grid">
             <div class="project-card fade-in">
-                <h3>🏠 Home Network to ISP Simulation</h3>
-                <p class="project-sub">EVE-NG · Cisco IOS · DHCP · NAT · Routing</p>
-                <p>Designed a simulated ISP and home network topology. Configured routers, switches, DHCP, NAT, and verified end-to-end connectivity.</p>
-                <div class="tech-tags"><span>EVE-NG</span><span>Cisco IOS</span><span>DHCP</span><span>NAT</span><span>Routing</span></div>
+                <h3>🕷️ Web Application Penetration Testing (Lab)</h3>
+                <p class="project-sub">Burp Suite · Nmap · Hydra · Dirb · Kali Linux</p>
+                <p>Performed reconnaissance and vulnerability assessment in a controlled lab environment: used Nmap for host/service discovery, Dirb for directory enumeration, Burp Suite for intercepting and analyzing web traffic and testing for common web vulnerabilities, and Hydra for password auditing/brute-force testing against lab services.</p>
+                <div class="tech-tags"><span>Burp Suite</span><span>Nmap</span><span>Hydra</span><span>Dirb</span></div>
             </div>
             <div class="project-card fade-in">
-                <h3>🐧 Linux NOC Command Reference</h3>
-                <p class="project-sub">Linux · CentOS · Bash · CLI</p>
-                <p>Practical Linux networking and troubleshooting project focused on commands used by NOC Engineers: ping, traceroute, ip, ss, netstat, journalctl, and more.</p>
-                <div class="tech-tags"><span>Linux</span><span>CentOS</span><span>Bash</span><span>CLI</span></div>
+                <h3>📈 SIEM Log Monitoring Lab</h3>
+                <p class="project-sub">Splunk · Wazuh · Log Analysis</p>
+                <p>Set up Splunk and Wazuh in a lab environment to ingest and analyze log data, built basic search queries and dashboards in Splunk, and configured Wazuh for host-based intrusion detection and file integrity monitoring with alerting.</p>
+                <div class="tech-tags"><span>Splunk</span><span>Wazuh</span><span>SIEM</span></div>
             </div>
-            <div class="project-card fade-in">
-                <h3>🚨 NOC Incident Report</h3>
-                <p class="project-sub">Cisco IOS · EVE-NG · Troubleshooting</p>
-                <p>Simulated NOC incident scenarios including single-host failure, core gateway outage, and WAN link outage. Practiced detection, triage, diagnostics, and documentation.</p>
-                <div class="tech-tags"><span>EVE-NG</span><span>Cisco IOS</span><span>Incident Response</span></div>
+        </div>
+
+        <div style="margin-top: 60px;">
+            <div class="section-title fade-in">
+                <h2>🌐 Networking & NOC Projects</h2>
+                <p>Practical infrastructure, NOC, and system administration labs.</p>
             </div>
-            <div class="project-card fade-in">
-                <h3>🖥️ CentOS DHCP & DNS Server</h3>
-                <p class="project-sub">CentOS 7 · DHCP · DNS · BIND</p>
-                <p>Configured a CentOS Linux server to provide DHCP and DNS services. Created DHCP scopes, configured DNS records, and tested client-server communication.</p>
-                <div class="tech-tags"><span>CentOS</span><span>DHCP</span><span>DNS</span><span>BIND</span></div>
-            </div>
-            <div class="project-card fade-in">
-                <h3>🌐 Linux Server Administration & Web Services</h3>
-                <p class="project-sub">CentOS · Apache · Nginx · firewalld</p>
-                <p>Linux server administration covering user/group management, permissions, Apache, Nginx, firewall configuration, and SELinux fundamentals.</p>
-                <div class="tech-tags"><span>Linux</span><span>Apache</span><span>Nginx</span><span>firewalld</span></div>
-            </div>
-            <div class="project-card fade-in">
-                <h3>🪟 Windows Server & Active Directory</h3>
-                <p class="project-sub">Windows Server · AD DS · DNS · Group Policy</p>
-                <p>Built a practical Windows Server infrastructure with Active Directory Domain Services, Organizational Units, users, groups, and Group Policy management.</p>
-                <div class="tech-tags"><span>Windows Server</span><span>Active Directory</span><span>DNS</span></div>
-            </div>
-            <div class="project-card fade-in">
-                <h3>📁 Enterprise File Sharing & FTP Server</h3>
-                <p class="project-sub">CentOS · Samba · vsftpd · firewalld</p>
-                <p>Configured Samba file sharing and vsftpd FTP server with user authentication, permissions, firewall rules, and SELinux policies.</p>
-                <div class="tech-tags"><span>Samba</span><span>vsftpd</span><span>FTP</span><span>SELinux</span></div>
-            </div>
-            <div class="project-card fade-in">
-                <h3>📊 NOC Monitoring & Incident Response</h3>
-                <p class="project-sub">Zabbix · EVE-NG · Cisco IOS</p>
-                <p>Designed a simulated NOC environment using EVE-NG and Zabbix. Monitored network devices, configured ICMP availability, and practiced incident response workflows.</p>
-                <div class="tech-tags"><span>Zabbix</span><span>EVE-NG</span><span>Monitoring</span><span>Incident Response</span></div>
-            </div>
-            <div class="project-card fade-in">
-                <h3>🔗 Mega Distribution Network</h3>
-                <p class="project-sub">EVE-NG · Routing · Switching · TCP/IP</p>
-                <p>Large-scale simulated enterprise network infrastructure project covering IP addressing, subnetting, routing, switching, segmentation, and troubleshooting.</p>
-                <div class="tech-tags"><span>EVE-NG</span><span>Routing</span><span>Switching</span><span>TCP/IP</span></div>
-            </div>
-            <div class="project-card fade-in">
-                <h3>🔀 Switching & Network Administration</h3>
-                <p class="project-sub">VLANs · Trunking · Inter-VLAN Routing</p>
-                <p>Practical switching project covering VLAN configuration, trunking, inter-VLAN communication, routing, and network troubleshooting.</p>
-                <div class="tech-tags"><span>VLANs</span><span>Switching</span><span>Routing</span><span>Packet Tracer</span></div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <h3>🏠 Home Network to ISP Simulation</h3>
+                    <p class="project-sub">EVE-NG · Cisco IOS · DHCP · NAT · Routing</p>
+                    <p>Designed a simulated ISP and home network topology. Configured routers, switches, DHCP, NAT, and verified end-to-end connectivity.</p>
+                    <div class="tech-tags"><span>EVE-NG</span><span>Cisco IOS</span><span>DHCP</span><span>NAT</span><span>Routing</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🐧 Linux NOC Command Reference</h3>
+                    <p class="project-sub">Linux · CentOS · Bash · CLI</p>
+                    <p>Practical Linux networking and troubleshooting project focused on commands used by NOC Engineers: ping, traceroute, ip, ss, netstat, journalctl, and more.</p>
+                    <div class="tech-tags"><span>Linux</span><span>CentOS</span><span>Bash</span><span>CLI</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🚨 NOC Incident Report</h3>
+                    <p class="project-sub">Cisco IOS · EVE-NG · Troubleshooting</p>
+                    <p>Simulated NOC incident scenarios including single-host failure, core gateway outage, and WAN link outage. Practiced detection, triage, diagnostics, and documentation.</p>
+                    <div class="tech-tags"><span>EVE-NG</span><span>Cisco IOS</span><span>Incident Response</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🖥️ CentOS DHCP & DNS Server</h3>
+                    <p class="project-sub">CentOS 7 · DHCP · DNS · BIND</p>
+                    <p>Configured a CentOS Linux server to provide DHCP and DNS services. Created DHCP scopes, configured DNS records, and tested client-server communication.</p>
+                    <div class="tech-tags"><span>CentOS</span><span>DHCP</span><span>DNS</span><span>BIND</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🌐 Linux Server Administration & Web Services</h3>
+                    <p class="project-sub">CentOS · Apache · Nginx · firewalld</p>
+                    <p>Linux server administration covering user/group management, permissions, Apache, Nginx, firewall configuration, and SELinux fundamentals.</p>
+                    <div class="tech-tags"><span>Linux</span><span>Apache</span><span>Nginx</span><span>firewalld</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🪟 Windows Server & Active Directory</h3>
+                    <p class="project-sub">Windows Server · AD DS · DNS · Group Policy</p>
+                    <p>Built a practical Windows Server infrastructure with Active Directory Domain Services, Organizational Units, users, groups, and Group Policy management.</p>
+                    <div class="tech-tags"><span>Windows Server</span><span>Active Directory</span><span>DNS</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>📁 Enterprise File Sharing & FTP Server</h3>
+                    <p class="project-sub">CentOS · Samba · vsftpd · firewalld</p>
+                    <p>Configured Samba file sharing and vsftpd FTP server with user authentication, permissions, firewall rules, and SELinux policies.</p>
+                    <div class="tech-tags"><span>Samba</span><span>vsftpd</span><span>FTP</span><span>SELinux</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>📊 NOC Monitoring & Incident Response</h3>
+                    <p class="project-sub">Zabbix · EVE-NG · Cisco IOS</p>
+                    <p>Designed a simulated NOC environment using EVE-NG and Zabbix. Monitored network devices, configured ICMP availability, and practiced incident response workflows.</p>
+                    <div class="tech-tags"><span>Zabbix</span><span>EVE-NG</span><span>Monitoring</span><span>Incident Response</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🔗 Mega Distribution Network</h3>
+                    <p class="project-sub">EVE-NG · Routing · Switching · TCP/IP</p>
+                    <p>Large-scale simulated enterprise network infrastructure project covering IP addressing, subnetting, routing, switching, segmentation, and troubleshooting.</p>
+                    <div class="tech-tags"><span>EVE-NG</span><span>Routing</span><span>Switching</span><span>TCP/IP</span></div>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🔀 Switching & Network Administration</h3>
+                    <p class="project-sub">VLANs · Trunking · Inter-VLAN Routing</p>
+                    <p>Practical switching project covering VLAN configuration, trunking, inter-VLAN communication, routing, and network troubleshooting.</p>
+                    <div class="tech-tags"><span>VLANs</span><span>Switching</span><span>Routing</span><span>Packet Tracer</span></div>
+                </div>
             </div>
         </div>
 
@@ -1040,7 +1275,7 @@
 <!-- ============================================================
      EDUCATION & CAREER
 ============================================================ -->
-<section id="education" class="section-padding bg-card-light">
+<section id="education" class="section-padding bg-dark">
     <div class="container">
         <div class="section-title fade-in">
             <h2>Career Goals & Learning Journey</h2>
@@ -1070,8 +1305,8 @@
                     <ul class="skill-list"><li>Monitoring</li><li>Incident Detection</li><li>Troubleshooting</li><li>Root Cause Analysis</li><li>Incident Response</li></ul>
                 </div>
                 <div>
-                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">Future Focus</p>
-                    <ul class="skill-list"><li style="color: var(--primary-blue);">Cybersecurity / SOC</li></ul>
+                    <p style="color: var(--primary-cyan); font-family: var(--font-mono);">Cybersecurity (Current Focus)</p>
+                    <ul class="skill-list"><li>Burp Suite · Nmap</li><li>Hydra · Dirb</li><li>Splunk · Wazuh</li><li style="color: var(--primary-blue);">Cyber Security Internship</li></ul>
                 </div>
             </div>
         </div>
@@ -1093,8 +1328,8 @@
                     <span class="arrow">→</span>
                     <span class="highlight">Cybersecurity / SOC</span>
                 </div>
-                <p style="margin-top: 16px;"><strong>Current Interests:</strong> Network Administrator Intern · Network Support Engineer · NOC Technician · NOC Analyst · IT Support Engineer · System Administrator Intern · Junior Network Administrator</p>
-                <p style="margin-top: 8px; color: var(--primary-blue);">My long-term goal is to combine my networking and infrastructure knowledge with cybersecurity skills and progress toward a career in Security Operations and Cybersecurity.</p>
+                <p style="margin-top: 16px;"><strong>Current Interests:</strong> Cyber Security Analyst · Network Administrator Intern · Network Support Engineer · NOC Technician · NOC Analyst · IT Support Engineer · System Administrator Intern · Junior Network Administrator</p>
+                <p style="margin-top: 8px; color: var(--primary-blue);">My long-term goal is to combine my networking and infrastructure knowledge with cybersecurity skills — now reinforced by my Cyber Security internship at Magnatec System — and progress toward a career in Security Operations and Cybersecurity.</p>
             </div>
         </div>
     </div>
@@ -1103,7 +1338,7 @@
 <!-- ============================================================
      CONTACT
 ============================================================ -->
-<section id="contact" class="section-padding bg-dark">
+<section id="contact" class="section-padding bg-card-light">
     <div class="container">
         <div class="section-title fade-in">
             <h2>📫 Connect With Me</h2>
